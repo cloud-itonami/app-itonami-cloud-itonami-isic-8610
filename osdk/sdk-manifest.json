@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-861-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8610",
+  "ontologySha256": "b40d8882d630e43c4ff3b28ca115238d6ddbdae0229eb77a0074e6c0c05af52c",
+  "ontologyMetadataSha256": "e15c6487860395d82a55bc46551f0a9620aa8efc93313fbddb945293d44c9049",
+  "sdkTreeSha256": "8ebeb711774a8af08fd1461436e7d78b4a831c49870308ef67b9e6d3c70175bb",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "44164c5414011cc1b0736ef1bb3a803ab5cf8d579ac84613e9ca30f56ed2a3ea"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "aee79421bb3d4f2ae96d9008518003110f63a55c078b8f1c84abd7b4197bfeb9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ad23ad7531ff0d0c7da37f71634458d66f0c6e6582539fab96f7c66a1e308d60"
+    },
+    {
+      "path": "sdk/ontology/actions/administerTreatmentCourse.ts",
+      "sha256": "b31b8c918527b0d34fae86d0e6e34eb0ada41056493d6476eaea850a68a71d77"
+    },
+    {
+      "path": "sdk/ontology/actions/approveJurisdictionAssessment.ts",
+      "sha256": "d33a1a7c3cabbf645ea14efba947cb2f571344aa0203450e88bfb244d1d030da"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizePatientDischarge.ts",
+      "sha256": "d267ebbcc4a63ff3f6bb4f7cdf8c05b98988480ba3b8711b4a5a9e22b8f1cfca"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateClinicalOversight.ts",
+      "sha256": "58fd9090fa4867ccd4fea530039cf806feb984e0cb4623f2521c1a372a6c0656"
+    },
+    {
+      "path": "sdk/ontology/actions/registerInpatientAdmission.ts",
+      "sha256": "aaae480100a6e4a2b0ececebf7032b78d2338a6837d42634f1c33f721571764e"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyPractitionerCredential.ts",
+      "sha256": "a63b5d99de73cfb4ef03b40a8a9a4cf0bc70fe20d3a5d0117b4975e00c237d8a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "eee0eee850cf732fa757fdd05c8f8ad192ff68c5f5386a70fc7d81695f479f04"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1b3e14b4d45f6b18804870835b6c8d72559290ed5e7d6ca9f481e329bb0194c5"
+    },
+    {
+      "path": "sdk/ontology/objects/ClinicalOversightGovernor.ts",
+      "sha256": "c816cb913db0961e42e88a3971e00d051b47bcc2689adc5bd05d2dc9978d549b"
+    },
+    {
+      "path": "sdk/ontology/objects/CredentialScreening.ts",
+      "sha256": "e1a04d3760112db32084dcaa24b8b1827d18efd12b81d828b513ebdd0bab741e"
+    },
+    {
+      "path": "sdk/ontology/objects/DischargeAuthorization.ts",
+      "sha256": "9d80dd868d264cffc515acdb935e8c80918c2023f8fb9453eee18cfef3832f00"
+    },
+    {
+      "path": "sdk/ontology/objects/InpatientAdmission.ts",
+      "sha256": "c49ed94193ba5ce6d7ef32c1cf4577508b1896f93110e57f43e014c1f23a8488"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "0feef2711623c4e8f2033cd16cf06ddbd2df266545c069ac0e0846168ebdc575"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentAdministration.ts",
+      "sha256": "f386ef68bb2cbb407ee6e67796dd80892ecc79977eba8be254a68584c3d5e710"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
