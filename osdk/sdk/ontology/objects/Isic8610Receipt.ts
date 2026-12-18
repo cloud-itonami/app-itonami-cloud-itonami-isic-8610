@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
-import type { ClinicalOversightGovernor } from './ClinicalOversightGovernor.js';
+import type { Isic8610SchemeEntry } from './Isic8610SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InpatientAdmission {
+export namespace Isic8610Receipt {
   export type PropertyKeys =
-    | 'admissionTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'patientRef'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'urgencyLevel'
     | 'validationDigest'
-    | 'wardAssigned';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessments: JurisdictionAssessment.ObjectSet;
-    readonly governor: $SingleLinkAccessor<ClinicalOversightGovernor>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8610SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdmissionTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly admissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace InpatientAdmission {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,15 +70,39 @@ export namespace InpatientAdmission {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatientRef'
+     *   display name: 'ReceiptId'
      */
-    readonly patientRef: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,53 +112,47 @@ export namespace InpatientAdmission {
     /**
      *   property status: active
      *
-     *   display name: 'UrgencyLevel'
-     */
-    readonly urgencyLevel: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'WardAssigned'
+     *   display name: 'VerifiedAt'
      */
-    readonly wardAssigned: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InpatientAdmission, InpatientAdmission.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8610Receipt, Isic8610Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InpatientAdmission.Props = keyof InpatientAdmission.Props,
-  > = $Osdk.Instance<InpatientAdmission, OPTIONS, K>;
+    K extends keyof Isic8610Receipt.Props = keyof Isic8610Receipt.Props,
+  > = $Osdk.Instance<Isic8610Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InpatientAdmission.Props = keyof InpatientAdmission.Props,
+    K extends keyof Isic8610Receipt.Props = keyof Isic8610Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InpatientAdmission extends $ObjectTypeDefinition {
+export interface Isic8610Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InpatientAdmission';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8610Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InpatientAdmission.ObjectSet;
-    props: InpatientAdmission.Props;
-    linksType: InpatientAdmission.Links;
-    strictProps: InpatientAdmission.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InpatientAdmission';
-    description: 'Represents a patient admission event for hospital inpatient care under ISIC 8610, capturing intake metadata and clinical urgency.';
-    displayName: 'Inpatient Admission Record';
+    objectSet: Isic8610Receipt.ObjectSet;
+    props: Isic8610Receipt.Props;
+    linksType: Isic8610Receipt.Links;
+    strictProps: Isic8610Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8610Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8610.';
+    displayName: 'ISIC-8610 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface InpatientAdmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<JurisdictionAssessment, true>;
-      governor: $ObjectMetadata.Link<ClinicalOversightGovernor, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8610SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdmissionTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      admissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface InpatientAdmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,15 +205,39 @@ export interface InpatientAdmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatientRef'
+       *   display name: 'ReceiptId'
        */
-      patientRef: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,37 +247,31 @@ export interface InpatientAdmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
-       */
-      urgencyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'WardAssigned'
+       *   display name: 'VerifiedAt'
        */
-      wardAssigned: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InpatientAdmission';
+    rid: 'ri.Isic8610Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InpatientAdmission = {
+export const Isic8610Receipt = {
   type: 'object',
-  apiName: 'InpatientAdmission',
+  apiName: 'Isic8610Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InpatientAdmission',
+    rid: 'ri.Isic8610Receipt',
   },
-} satisfies InpatientAdmission & { internalDoNotUseMetadata: { rid: string } } as InpatientAdmission;
+} satisfies Isic8610Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8610Receipt;
